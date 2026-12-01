@@ -3,6 +3,17 @@
 Учебный проект по дисциплине «Технологии индустриального программирования».
 Автор: Шаймарданов Андрей Олегович, ЭФБО-03-25. Команда: kinso.
 
+## Документация и проверка
+
+- [SRS и UML](docs/SRS.pdf)
+- [Архитектура и формат данных](docs/architecture.md)
+- [Тестирование](docs/testing.md)
+- [Развёртывание и ZIP](docs/deployment.md)
+
+GitHub Actions автоматически собирает проект, запускает CTest и создаёт ZIP
+на Windows и Linux. Результат каждого прогона доступен во вкладке Actions.
+Готовый Windows-файл: `release/kinso.exe`.
+
 ## Что умеет первая версия
 
 Добавление товаров, приход и расход, поиск, остатки, журнал движений,
@@ -21,6 +32,9 @@ cmake -S . -B build
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
+
+Упаковка: `cpack --config build/CPackConfig.cmake -C Debug -B dist`.
+Сборка без тестов: добавьте `-DBUILD_TESTING=OFF` при конфигурации.
 
 Для MinGW при необходимости добавьте `-G "MinGW Makefiles"` к первой команде.
 При использовании CLion откройте эту папку как CMake-проект и выберите

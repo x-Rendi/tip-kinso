@@ -1,4 +1,7 @@
 /build/
+/build-*/
 /data/
+**/data/
+/dist/
 /test-data*/
 *.exe
