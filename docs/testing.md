@@ -18,6 +18,6 @@ ctest --test-dir build -C Release --output-on-failure
 
 GitHub Actions выполняет CMake, CTest и упаковку на Windows и Linux.
 Текущий результат смотрите во вкладке Actions; наличие workflow не означает
-успешный прогон. Нагрузочные критерии NFR-01 пока отдельно не измерены.
+успешный прогон. Замеры NFR-01 и границы проверки описаны в [performance.md](performance.md).
 
 Для ручной защиты повторите пример из README и покажите журнал и заказы.

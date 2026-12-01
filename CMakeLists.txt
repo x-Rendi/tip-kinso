@@ -17,6 +17,8 @@ if(BUILD_TESTING)
   add_executable(warehouse_tests tests/warehouse_tests.cpp)
   target_link_libraries(warehouse_tests PRIVATE warehouse)
   add_test(NAME warehouse_tests COMMAND warehouse_tests)
+  add_executable(performance_check tests/performance.cpp)
+  target_link_libraries(performance_check PRIVATE warehouse)
   add_test(NAME cli_acceptance COMMAND ${CMAKE_COMMAND}
     -DAPP=$<TARGET_FILE:kinso>
     -DTEST_DIR=${CMAKE_CURRENT_BINARY_DIR}/cli-test-data
